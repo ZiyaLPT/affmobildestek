@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Beni Affeder Misin? </title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            overflow: hidden; /* Sayfanın kaymasını kesin olarak engeller */
+            touch-action: none;
+        }
+
+        h1 {
+            color: #d81b60;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px; /* Butonlar arası boşluk */
+            z-index: 2;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: relative; /* Başlangıçta normal akışta durur */
+            transition: left 0.2s ease, top 0.2s ease; /* Kaçarken yumuşak bir süzülme efekti verir */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Beni affediyor musun? </h1>
+
+    <div class="btn-container">
+        <button id="yesBtn" onclick="success()">Evet</button>
+        <button id="noBtn">Hayır</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        function moveButton() {
+            // Ekranın güncel genişliği ve yüksekliği
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+
+            // Butonun genişliği ve yüksekliği
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // Kenarlara çarpmaması için güvenlik payı
+            const safeMargin = 20;
+
+            // Gidebileceği maksimum koordinatlar (Ekrandan taşmayı engeller)
+            const maxX = viewportWidth - btnWidth - safeMargin;
+            const maxY = viewportHeight - btnHeight - safeMargin;
+
+            // Güvenli alan içinde rastgele bir X ve Y noktası seç
+            const randomX = Math.max(safeMargin, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(safeMargin, Math.floor(Math.random() * maxY));
+
+            // Butonu ekranın geneline göre sabitle ve yeni yerine gönder
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Fareyle üzerine gelince (Bilgisayar)
+        noBtn.addEventListener('mouseover', moveButton);
+
+        // Dokunmaya çalışınca (Telefon/Tablet)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Sayfanın yanlışlıkla büyümesini/kaymasını engeller
+            moveButton();
+        });
+
+        function success() {
+            alert('Yaşasın! Bana karşı boş olmadığını biliyordum. :D ❤️');
+        }
+    </script>
+</body>
+</html>
